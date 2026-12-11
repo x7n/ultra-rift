@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Map editor | Ultra Rift</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/map-editor.css">
+  <script type="module" src="/src/map-editor.js"></script>
+</head>
+<body>
+  <main class="editor">
+    <header><h1>Map <span>editor</span></h1><a class="action-link" href="/">Back to game</a><a class="action-link" href="/equipment-editor.html">Equipment editor</a></header>
+    <form id="editor-form">
+      <div class="editor-toolbar">
+        <label>Open map <select id="open-map"><option value="">New map</option></select></label>
+        <label>Map name <input id="map-name" required maxlength="100"></label>
+        <label>In-game time <input id="map-time" type="time" required></label>
+        <button id="save-map" type="submit">Save map</button>
+        <button id="play-map" type="button">Save &amp; play</button>
+      </div>
+      <p id="editor-status" role="status"></p>
+      <div class="editor-workspace">
+        <section aria-label="Map drawing">
+          <div id="tools" class="tools" role="group" aria-label="Drawing tools"></div>
+          <fieldset class="map-size">
+            <legend>Map size in tiles</legend>
+            <label>Width <input id="map-width" type="number" required></label>
+            <label>Height <input id="map-height" type="number" required></label>
+            <button id="resize-map" type="button">Resize grid</button>
+          </fieldset>
+          <div class="board-viewport" id="board-viewport"><div id="board" aria-label="Map tiles"></div></div>
+          <p class="editor-help">Click a tile to use the selected tool. Drag to draw walls or erase. Use Inspect to configure an object.</p>
+        </section>
+        <aside class="map-overview" aria-labelledby="overview-heading">
+          <h2 id="overview-heading">Map overview</h2>
+          <canvas id="overview" tabindex="0" aria-label="Map overview navigator" aria-describedby="overview-help"></canvas>
+          <div class="map-jump">
+            <label>X <input id="jump-x" type="number" min="0" value="0"></label>
+            <label>Y <input id="jump-y" type="number" min="0" value="0"></label>
+            <button id="jump-to-tile" type="button">Go to tile</button>
+          </div>
+          <p class="editor-help" id="overview-help">Click or drag to pan the drawing grid. Arrow keys also pan when the overview has focus.</p>
+        </aside>
+        <aside class="tile-settings" aria-label="Object settings">
+          <h2>Tile settings</h2>
+          <p id="tile-summary">Select an object with Inspect.</p>
+          <div id="object-settings"></div>
+        </aside>
+      </div>
+    </form>
+  </main>
+</body>
+</html>

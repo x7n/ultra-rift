@@ -1,11 +1,14 @@
+import { equipmentKinds } from './equipment.js';
+import { interior } from './map-layout.js';
+
 export const saveKey = 'ultra-rift-save';
 export const saveVersion = 1;
+const baseHealth = 24;
 
-export function startGame(content, hero) {
-  const map = content.characters[hero].start;
+export function startGame(content, hero, map = content.characters[hero].start) {
   return {
     version: saveVersion, hero, map, at: [...content.maps[map].start],
-    facing: 'down', inventory: [], equipped: null, done: [], combat: null, hp: 24
+    facing: 'down', inventory: [], equipped: null, done: [], combat: null, hp: baseHealth
   };
 }
 
@@ -15,24 +18,63 @@ export function restoreGame(content, serialized) {
   if (!Object.hasOwn(content.characters, state.hero) || !Object.hasOwn(content.maps, state.map)
       || !Array.isArray(state.inventory) || !Array.isArray(state.done)
       || !Array.isArray(state.at) || state.at.length !== 2 || !state.at.every(Number.isInteger)
-      || !walkable(content.maps[state.map], ...state.at) || !Number.isInteger(state.hp) || state.hp < 1 || state.hp > 24
+      || !walkable(content.maps[state.map], ...state.at) || !Number.isInteger(state.hp) || state.hp < 1
       || state.inventory.some(id => !Object.hasOwn(content.weapons, id))
-      || (state.equipped !== null && !state.inventory.includes(state.equipped))
+      || (state.equipped !== null && !validEquipment(content, state, 'weapon', state.equipped))
+      || (state.gear !== undefined && (!state.gear || typeof state.gear !== 'object' || Array.isArray(state.gear)
+        || Object.entries(state.gear).some(([kind, id]) =>
+          kind === 'weapon' || !Object.hasOwn(equipmentKinds, kind) || !validEquipment(content, state, kind, id))))
       || (state.combat !== null && (!Number.isInteger(state.combat?.hp) || state.combat.hp < 1
         || content.maps[state.map].objects[state.combat.id]?.kind !== 'guard'))) {
     throw new Error('This save is invalid or needs content that is currently disabled.');
   }
+  state.hp = Math.min(state.hp, stats(content, state).maxHp);
   return state;
 }
 
-export function stats(content, state, equipped = state.equipped) {
-  const hero = content.characters[state.hero];
-  const weapon = content.weapons[equipped];
-  return { attack: hero.attack + (weapon?.attack ?? 0), defense: hero.defense + (weapon?.defense ?? 0), speed: hero.speed };
+function validEquipment(content, state, kind, id) {
+  return state.inventory.includes(id) && equipmentKind(content, id) === kind;
 }
 
+function equipmentKind(content, id) {
+  return content.weapons[id]?.kind ?? 'weapon';
+}
+
+export function equippedItem(state, kind) {
+  return kind === 'weapon' ? state.equipped : state.gear?.[kind];
+}
+
+export function equip(content, state, id) {
+  const kind = equipmentKind(content, id);
+  const removing = equippedItem(state, kind) === id;
+  if (kind === 'weapon') state.equipped = removing ? null : id;
+  else if (removing) delete state.gear[kind];
+  else (state.gear ??= {})[kind] = id;
+  state.hp = Math.min(state.hp, stats(content, state).maxHp);
+  return !removing;
+}
+
+export function stats(content, state, previewId) {
+  const hero = content.characters[state.hero];
+  const totals = { attack: hero.attack, defense: hero.defense, speed: hero.speed, health: baseHealth };
+  const previewKind = previewId ? equipmentKind(content, previewId) : null;
+  for (const kind of Object.keys(equipmentKinds)) {
+    const id = previewKind === kind ? previewId : equippedItem(state, kind);
+    const item = content.weapons[id];
+    for (const stat of Object.keys(totals)) totals[stat] += item?.[stat] ?? 0;
+  }
+  return {
+    attack: totals.attack, defense: totals.defense,
+    speed: Math.max(1, totals.speed), maxHp: Math.max(1, totals.health)
+  };
+}
+
+const wallIndex = new WeakMap();
+
 export function walkable(map, x, y) {
-  return x >= 1 && x <= 14 && y >= 1 && y <= 7 && !map.walls?.some(([a, b]) => x === a && y === b);
+  if (!interior(map, x, y)) return false;
+  if (!wallIndex.has(map)) wallIndex.set(map, new Set(map.walls?.map(at => at.join(','))));
+  return !wallIndex.get(map).has(`${x},${y}`);
 }
 
 export function move(content, state, dx, dy) {
@@ -90,7 +132,7 @@ export function interact(content, state) {
 
 export function attack(content, state) {
   if (!state.combat) return '';
-  const { attack, defense } = stats(content, state);
+  const { attack, defense, maxHp } = stats(content, state);
   state.combat.hp -= Math.max(1, attack - 3);
   if (state.combat.hp <= 0) {
     state.done.push(state.combat.id);
@@ -100,7 +142,7 @@ export function attack(content, state) {
   const damage = Math.max(1, 14 - defense);
   state.hp -= damage;
   if (state.hp <= 0) {
-    state.hp = 24;
+    state.hp = maxHp;
     state.combat = null;
     enterMap(content, state, state.map);
     return 'The guard drove you back. You recovered at the room entrance.';

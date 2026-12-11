@@ -9,17 +9,18 @@
 </head>
 <body>
   <main>
-    <header><h1>ULTRA<span> RIFT</span></h1><div class="actions"><button id="save" disabled>Save</button><button id="load">Load save</button></div></header>
+    <header><h1>ULTRA<span> RIFT</span></h1><div class="actions"><a class="action-link" href="/map-editor.html">Map editor</a><button id="save" disabled>Save</button><button id="load">Load save</button><a class="action-link" href="/equipment-editor.html">Equipment editor</a></div></header>
     <section id="select">
       <h2>Choose your captive</h2>
       <p>Ultra Corporation drained your energy. Find a weapon and escape the lab.</p>
+      <label id="custom-map-label" hidden>Starting map <select id="custom-map"><option value="">Story route</option></select></label>
       <div class="choices" id="choices"></div>
     </section>
     <section id="game" hidden>
       <div class="game-grid">
         <div>
           <div class="location"><h2 id="location"></h2><time id="time"></time></div>
-          <canvas id="map" width="256" height="144" aria-label="Lab map" role="img"></canvas>
+          <div class="map-viewport"><canvas id="map" width="256" height="144" aria-label="Lab map" role="img"></canvas></div>
           <div class="controls">
             <button data-move="0,-1" aria-label="Move up">↑</button>
             <button data-move="-1,0" aria-label="Move left">←</button>

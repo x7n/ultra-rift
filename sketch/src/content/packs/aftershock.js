@@ -2,7 +2,7 @@ export const aftershock = {
   id: 'aftershock',
   name: 'Aftershock',
   entry: 'relay',
-  weapons: { arc: { name: 'Arc wrench', attack: 4, defense: -3 } },
+  weapons: { arc: { name: 'Arc wrench', attack: 4, defense: -3, speed: 1 } },
   maps: {
     relay: {
       name: 'Abandoned Relay', time: '04:10', start: [2, 4],

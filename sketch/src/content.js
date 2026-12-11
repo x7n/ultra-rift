@@ -7,7 +7,7 @@ import { aftershock } from './content/packs/aftershock.js';
 export const base = { characters, weapons, maps, missions };
 export const packs = [aftershock];
 
-export function loadContent(entitlements) {
+export function loadContent(entitlements, customMaps = [], customEquipment = []) {
   const content = structuredClone(base);
   for (const pack of packs.filter(({ id }) => entitlements.has(id))) {
     for (const category of Object.keys(content)) {
@@ -16,6 +16,11 @@ export function loadContent(entitlements) {
         content[category][id] = structuredClone(definition);
       }
     }
+  }
+  for (const { id, item } of customEquipment) content.weapons[id] = structuredClone(item);
+  for (const { id, map, objectives } of customMaps) {
+    content.maps[id] = structuredClone(map);
+    content.missions[id] = structuredClone(objectives);
   }
   return content;
 }

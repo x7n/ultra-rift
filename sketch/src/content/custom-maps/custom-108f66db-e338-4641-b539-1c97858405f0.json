@@ -1,0 +1,16 @@
+{
+  "id": "custom-108f66db-e338-4641-b539-1c97858405f0",
+  "map": {
+    "name": "Test",
+    "time": "03:00",
+    "start": [
+      2,
+      4
+    ],
+    "walls": [],
+    "objects": {},
+    "width": 2000,
+    "height": 2000
+  },
+  "objectives": []
+}

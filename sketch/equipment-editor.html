@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Equipment editor | Ultra Rift</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/map-editor.css">
+  <script type="module" src="/src/equipment-editor.js"></script>
+</head>
+<body>
+  <main class="editor">
+    <header>
+      <h1>Equipment <span>editor</span></h1>
+      <nav class="actions"><a class="action-link" href="/map-editor.html">Map editor</a><a class="action-link" href="/">Back to game</a></nav>
+    </header>
+    <form id="equipment-form" class="equipment-form" inert>
+      <div class="editor-toolbar">
+        <label>Open item <select id="open-item"></select></label>
+        <label>Name <input id="item-name" required maxlength="100"></label>
+        <label>Type <select id="item-kind"></select></label>
+      </div>
+      <fieldset class="equipment-modifiers">
+        <legend>Stat modifiers</legend>
+        <p class="editor-help">Use positive numbers for bonuses and negative numbers for penalties.</p>
+        <div id="modifiers" class="editor-toolbar"></div>
+      </fieldset>
+      <button type="submit">Save equipment</button>
+    </form>
+    <p id="equipment-status" role="status"></p>
+    <p class="editor-help">After saving, place the item with the Equipment tool in the map editor.</p>
+  </main>
+</body>
+</html>

@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Open http://127.0.0.1:4173. Move with arrows, WASD, or the on-screen controls. Use E or Interact when near an object. Click a weapon in Gear to equip it. Save and Load save work in the same browser profile and origin, including during a fight. The prototype has one manual save slot.
+Open http://127.0.0.1:4173. Move with arrows, WASD, or the on-screen controls. Hold a direction key to walk at a steady pace. Tap Shift while moving, or start moving with Shift held, to sprint at 1.5 times your walking speed until you release the movement keys. SPD 10 is about six tiles per second. The shock baton increases movement speed, while the riot shield slows you down. Use E or Interact when near an object. Click a weapon in Gear to equip it. Save and Load save work in the same browser profile and origin, including during a fight. The prototype has one manual save slot.
 
 ```sh
 npm run browser:install
@@ -22,12 +22,20 @@ The tests launch a fresh Chromium session and their own server on a free port. Y
 
 ## Add content
 
+Open **Equipment editor** to create a weapon, armor piece, or accessory. Enter attack, defense, speed, and max health modifiers, then save. Open **Map editor**, place an **Equipment** tile, and choose the item in **Tile settings**. Saved items live in `src/content/custom-equipment/<id>.json`.
+
+After picking up equipment in-game, click it in **Gear** to equip it and click it again to remove it. You can equip one weapon, one armor piece, and one accessory at a time. Max health bonuses increase capacity without restoring current HP. Recovery after losing a fight restores HP to the equipped maximum.
+
+Open **Map editor** from the game to draw a room. Set its width and height from 5 to 10,000 tiles, including the solid perimeter. New rooms start at 16 × 9. Click or drag on the map overview to pan the drawing grid. The outline shows the area currently in view. Use **Go to tile** with X and Y coordinates to jump to an exact location. Place walls, a spawn, equipment, guards, captives, terminals, and doors. Select an object with **Inspect** to edit details, add an objective label, or require another object before a door or terminal can be used.
+
+**Save map** writes its configuration to `src/content/custom-maps/<id>.json`. Reopen it from the editor's **Open map** menu. **Save & play** preselects the map in the game, where you can choose either captive. The game's **Starting map** menu also lists saved maps. Commit the JSON file to share a map through Git.
+
 The game uses a 2D Canvas for the pixel map and HTML for controls, gear, and objectives.
 
 | File | Responsibility |
 | --- | --- |
 | `src/content/characters.js` | Playable characters, base stats, and route assignments |
-| `src/content/weapons.js` | Weapon names and stat modifiers |
+| `src/content/weapons.js` | Weapon names and attack, defense, and speed modifiers |
 | `src/content/maps.js` | Room geometry, spawn points, doors, and interactive objects |
 | `src/content/missions.js` | Objectives and the object IDs that complete them |
 | `src/content/packs/` | Expansion definitions, one file per pack |
@@ -38,7 +46,7 @@ The game uses a 2D Canvas for the pixel map and HTML for controls, gear, and obj
 
 - Add a character with base stats, a starting map, a sprite color, and a character ID for their meeting partner. Rook and Vale each have a base total of 30.
 - Add a weapon with attack and defense modifiers, then place it in a room as a loot object.
-- Add a map with a spawn tile, optional wall tiles, and objects. Link rooms with doors. Each room uses a 16 by 9 tile grid with a solid perimeter.
+- Add a map with a spawn tile, optional wall tiles, and objects. Link rooms with doors. Rooms default to a 16 by 9 tile grid with a solid perimeter.
 - Add objectives by pairing a label with the object IDs that complete it. Use `requires` on a door or terminal to enforce prerequisites. Keep IDs unique and stable because saves record them. If you add a map that drops a new weapon, coordinate the weapon ID across the two files.
 
 ## Use your own character art

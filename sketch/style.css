@@ -31,3 +31,8 @@ footer { border-top: 1px solid #375060; padding-top: 12px; color: #bacbd6; }
 @media (max-width: 720px) { .game-grid { grid-template-columns: 1fr; } }
 
 .character-sprite { image-rendering: pixelated; float: right; margin-left: 8px; }
+.action-link { display: inline-block; color: #63e6ce; padding: 8px; }
+.actions { flex-wrap: wrap; }
+#custom-map-label:not([hidden]) { display: block; margin-bottom: 12px; }
+#custom-map { font: inherit; color: inherit; background: #191f30; padding: 6px; }
+.map-viewport { overflow: auto; max-height: 70vh; }
