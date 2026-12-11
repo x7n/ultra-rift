@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ultra Rift</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <main>
+    <header><h1>ULTRA<span> RIFT</span></h1><div class="actions"><button id="save" disabled>Save</button><button id="load">Load save</button></div></header>
+    <section id="select">
+      <h2>Choose your captive</h2>
+      <p>Ultra Corporation drained your energy. Find a weapon and escape the lab.</p>
+      <div class="choices" id="choices"></div>
+    </section>
+    <section id="game" hidden>
+      <div class="game-grid">
+        <div>
+          <div class="location"><h2 id="location"></h2><time id="time"></time></div>
+          <canvas id="map" width="256" height="144" aria-label="Lab map" role="img"></canvas>
+          <div class="controls">
+            <button data-move="0,-1" aria-label="Move up">↑</button>
+            <button data-move="-1,0" aria-label="Move left">←</button>
+            <button data-move="0,1" aria-label="Move down">↓</button>
+            <button data-move="1,0" aria-label="Move right">→</button>
+            <button id="interact">Interact [E]</button>
+          </div>
+          <p id="nearby"></p>
+        </div>
+        <aside>
+          <h2 id="hero"></h2>
+          <p id="stats"></p>
+          <h3>Gear</h3>
+          <div id="gear"></div>
+          <h3>Objectives</h3>
+          <ul id="objectives"></ul>
+          <div id="battle" hidden><p id="enemy"></p><button id="attack">Attack</button></div>
+          <div id="expansions"></div>
+        </aside>
+      </div>
+    </section>
+    <p id="status" role="status"></p>
+    <footer><label><input type="checkbox" id="demo"> Enable Aftershock DLC demo</label></footer>
+  </main>
+</body>
+</html>

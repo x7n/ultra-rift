@@ -1,0 +1,13 @@
+{
+  "name": "ultra-rift-sketch",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "browser:install": "playwright-core install chromium"
+  },
+  "devDependencies": {
+    "playwright-core": "1.58.0"
+  }
+}

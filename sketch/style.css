@@ -1,0 +1,33 @@
+:root { color-scheme: dark; background: #10131f; color: #ecf2f7; font: 16px/1.5 ui-monospace, monospace; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1100px; margin: auto; padding: clamp(14px, 4vw, 44px); }
+header, .location, .actions, .controls { display: flex; align-items: center; gap: 8px; }
+header, .location { justify-content: space-between; }
+header { border-bottom: 2px solid #375060; padding-bottom: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+h1, h2, h3 { line-height: 1.2; margin: 0; }
+h1 { font-size: clamp(30px, 6vw, 54px); letter-spacing: .10em; }
+h1 span, time { color: #63e6ce; }
+h2 { font-size: 20px; }
+h3 { font-size: 16px; color: #63e6ce; margin-top: 18px; }
+p { margin: 8px 0 14px; }
+button { font: inherit; color: inherit; border: 1px solid #557285; background: #253346; padding: 8px 12px; cursor: pointer; }
+button:hover:not(:disabled), button[aria-pressed="true"] { background: #304f59; border-color: #63e6ce; }
+button:focus-visible, input:focus-visible { outline: 2px solid #ffce78; outline-offset: 3px; }
+button:disabled { opacity: .5; cursor: default; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 12px; }
+.choices button { padding: 24px; text-align: left; }
+.choices strong { display: block; font-size: 22px; }
+.game-grid { display: grid; grid-template-columns: minmax(0, 1fr) 255px; gap: 16px; }
+.location { margin-bottom: 8px; }
+canvas { display: block; width: 100%; image-rendering: pixelated; border: 2px solid #375060; }
+.controls { margin-top: 8px; flex-wrap: wrap; }
+aside { background: #191f30; border: 1px solid #375060; padding: 14px; }
+#gear button, #expansions button { width: 100%; margin-top: 6px; text-align: left; }
+ul { padding-left: 21px; margin: 8px 0; }
+li.done { color: #93e8ba; text-decoration: line-through; }
+#status { min-height: 1.5em; color: #ffce78; margin-top: 16px; }
+footer { border-top: 1px solid #375060; padding-top: 12px; color: #bacbd6; }
+@media (max-width: 720px) { .game-grid { grid-template-columns: 1fr; } }
+
+.character-sprite { image-rendering: pixelated; float: right; margin-left: 8px; }
