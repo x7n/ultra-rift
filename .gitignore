@@ -1,0 +1,14 @@
+node_modules/
+coverage/
+*.log
+
+# OS metadata
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+
+# Local environment
+.env
+.env.*
+!.env.example
