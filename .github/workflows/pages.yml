@@ -22,7 +22,7 @@ jobs:
         with:
           node-version: 24
       - run: npm ci
-      - run: npm run browser:install -- --with-deps
+      - run: echo "CHROME_PATH=$(command -v google-chrome)" >> "$GITHUB_ENV"
       - run: npm test
       - uses: actions/upload-pages-artifact@v4
         with:
