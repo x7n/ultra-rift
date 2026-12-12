@@ -204,6 +204,7 @@ test('a drawn map persists, can be reopened, and plays with its configured objec
   try {
     await page.goto(url);
     await page.getByRole('link', { name: 'Map editor' }).click();
+    await page.locator('#editor-form:not([inert])').waitFor();
     await page.getByLabel('Map name').fill('Test Workshop');
     await page.getByRole('button', { name: '3, 4: Floor', exact: true }).click();
     await page.getByRole('button', { name: 'Terminal', exact: true }).click();
@@ -214,7 +215,11 @@ test('a drawn map persists, can be reopened, and plays with its configured objec
     await page.getByRole('button', { name: '2, 5: Floor', exact: true }).click();
     await page.getByLabel('Destination').selectOption('elevator');
     await page.getByRole('checkbox', { name: /Restore power/ }).check();
+    const saving = page.waitForResponse(response =>
+      response.url() === url + '/api/maps' && response.request().method() === 'PUT');
     await page.getByRole('button', { name: 'Save map', exact: true }).click();
+    const response = await saving;
+    assert.equal(response.status(), 200, await response.text());
     await page.getByText('Map saved.', { exact: true }).waitFor();
 
     const [file] = await readdir(mapDirectory);
@@ -467,6 +472,40 @@ test('custom armor persists, can be placed on a map, and changes equipped stats'
     await expectText(page, '#stats', 'HP 24/32 · ATK 15 · DEF 9 · SPD 16');
     await page.getByRole('button', { name: /Runner Vest/ }).click();
     await expectText(page, '#stats', 'HP 24/24 · ATK 15 · DEF 6 · SPD 12');
+  } finally {
+    await page.close();
+  }
+});
+
+test('Pages build runs under a project path without the editor APIs', async () => {
+  const page = await browser.newPage();
+  const base = 'https://example.test/ultra-rift/';
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  page.on('requestfailed', request => errors.push(request.url()));
+  await page.route('**/*', async route => {
+    const url = route.request().url();
+    if (!url.startsWith(base)) return route.abort();
+    const file = new URL(url).pathname.slice('/ultra-rift/'.length) || 'index.html';
+    try {
+      await route.fulfill({ path: join('dist', file) });
+    } catch {
+      await route.abort();
+    }
+  });
+  try {
+    await page.goto(base);
+    assert.equal(await page.locator('a[href*="editor"]').count(), 0);
+    const { fetchMaps } = await import('../dist/src/custom-content.js');
+    assert.equal(await page.locator('#custom-map option').count(), 1 + (await fetchMaps()).length);
+    await page.getByRole('button', { name: /Vale/ }).locator('img').waitFor();
+    await page.getByRole('button', { name: /Vale/ }).click();
+    await expectText(page, '#location', 'Power Maintenance');
+    await page.click('#save');
+    await page.reload();
+    await page.click('#load');
+    await expectText(page, '#location', 'Power Maintenance');
+    assert.deepEqual(errors, []);
   } finally {
     await page.close();
   }

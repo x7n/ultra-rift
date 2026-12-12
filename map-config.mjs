@@ -3,7 +3,7 @@ import { equipmentId } from './equipment-config.mjs';
 import { base } from './src/content.js';
 import { dimensions, interior, maxMapSize, minMapSize, objectTypes } from './src/map-layout.js';
 
-const mapId = /^custom-[a-f0-9-]{36}$/;
+export const mapId = /^custom-[a-f0-9-]{36}$/;
 const objectId = /^object-[a-f0-9-]{36}$/;
 
 function validate(config, available, equipment) {

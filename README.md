@@ -70,3 +70,15 @@ Characters without a walk sheet use their normal sprite in every direction.
 Enable Aftershock in the footer. Finish the main mission to unlock a separate room, optional objective, and weapon. Aftershock uses the same content definitions, equipment rules, and save format as the base game.
 
 The demo entitlement is a local browser setting. A paid release needs account-based entitlements issued after verified purchases and checked on the server before delivering protected pack files. Keep pack IDs stable across releases and make the required pack available when opening a save that references its maps or equipment. The sketch bundles demo content and has no checkout or account backend.
+
+## GitHub Pages
+
+Run `npm run build` to create the static game in `dist/`. The build includes
+saved custom maps and equipment. Editors and their write APIs stay local.
+Commit the content JSON you want included in the next deployment.
+
+In Settings > Pages, choose GitHub Actions as the publishing source.
+Pushes to `main` run `npm test`, which builds the site and tests both the
+development server and the static game under a project path. Only the tested
+`dist/` directory is published. Use Actions > Deploy Ultra Rift > Run workflow
+to retry a deployment without a new commit.
